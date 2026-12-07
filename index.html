@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тик Тайм — итоги года</title>
+<style>
+  :root{
+    --bg:#14100C; --panel:#1F1813; --ink:#F7F1E6; --muted:#B3A48F; --line:rgba(247,241,230,.12);
+    --tomato:#E64A19; --cheese:#F9B23A; --basil:#3FA34D; --indigo:#4A56E6; --paprika:#D9531F;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+    --font-display:var(--font);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--font); -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+  .deck{
+    height:100dvh; width:100%;
+    display:flex; flex-direction:row; overflow-x:auto; scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+  }
+  .deck::-webkit-scrollbar{display:none}
+  .slide{
+    flex:0 0 100%; height:100dvh; scroll-snap-align:start;
+    display:grid; grid-template-rows:auto 1fr auto; gap:0;
+    padding:env(safe-area-inset-top) 20px calc(20px + env(safe-area-inset-bottom)) 20px;
+  }
+  /* ---------- шапка ---------- */
+  .head{display:flex; align-items:center; justify-content:space-between; min-height:44px}
+  .brand{font-family:var(--font-display); font-weight:800; font-size:17px; letter-spacing:-.02em}
+  .brand span{color:var(--accent)}
+  .pg{font-size:12px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase}
+  /* ---------- тело: плашка метрики ---------- */
+  .metric{
+    background:var(--panel); border:1px solid var(--line); border-radius:22px;
+    box-shadow:0 1px 0 rgba(255,255,255,.04), 0 24px 60px -32px rgba(0,0,0,.7);
+    display:flex; flex-direction:column; justify-content:center; align-items:center; gap:10px;
+    padding:28px 24px; text-align:center;
+  }
+  .cat{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .num{
+    font-family:var(--font-display); font-weight:900; font-size:72px; line-height:1;
+    letter-spacing:-.04em; color:var(--ink); font-variant-numeric:tabular-nums;
+  }
+  .num small{font-size:30px; font-weight:700; color:var(--accent); letter-spacing:-.02em}
+  .hint{font-size:13px; color:var(--muted); max-width:280px; line-height:1.45}
+  .hint b{color:var(--ink); font-weight:700}
+  /* ---------- стартовый слайд ---------- */
+  .s0{--accent:var(--cheese)}
+  .greet{padding:24px 22px; gap:14px}
+  .name{font-family:var(--font-display); font-weight:900; font-size:44px; line-height:1.05;
+    letter-spacing:-.03em; color:var(--ink)}
+  .name em{font-style:normal; color:var(--accent)}
+  .lead{font-size:15px; color:var(--ink); font-weight:700; letter-spacing:-.01em}
+  .hook{font-size:13px; color:var(--muted); max-width:270px; line-height:1.45}
+  .cta-wrap{display:flex; justify-content:center; width:100%}
+  .cta{
+    width:100%; max-width:300px;
+    background:var(--accent); color:var(--bg);
+    font-family:var(--font-display); font-weight:800; font-size:16px; letter-spacing:-.01em;
+    border:none; border-radius:16px; padding:16px 0; cursor:pointer;
+    box-shadow:0 10px 30px -14px rgba(249,178,58,.7);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cta:active{transform:translateY(1px); box-shadow:0 4px 14px -10px rgba(249,178,58,.9)}
+  /* ---------- подвал: пицца-сектор ---------- */
+  .foot{display:flex; flex-direction:column; align-items:center; gap:8px; min-height:120px; justify-content:flex-end}
+  .pizza{position:relative; width:150px; height:84px}
+  .dough{position:absolute; inset:0 0 6px 0; background:#E8C9A3; border-radius:0 0 110% 110%}
+  .crust{position:absolute; left:0; right:0; height:14px; background:#D9B787; border-radius:0 0 110% 110%}
+  .slice{position:absolute; inset:0; clip-path:polygon(50% 0,0 100%,100% 100%); background:var(--accent)}
+  .cheese1,.cheese2,.cheese3{position:absolute; width:14px; height:14px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #FFD98A, #F9B23A 70%)}
+  .cheese1{top:30px; left:58px} .cheese2{top:44px; left:74px} .cheese3{top:38px; left:88px}
+  .tagline{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .dots{display:flex; gap:7px}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--line)}
+  .dot.on{background:var(--accent); box-shadow:0 0 0 3px rgba(249,178,58,.18)}
+  /* ---------- акценты слайдов ---------- */
+  .s1{--accent:var(--tomato)}  .s2{--accent:var(--cheese)}
+  .s3{--accent:var(--basil)}   .s4{--accent:var(--indigo)}
+  .s5{--accent:var(--paprika)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 0. Стартовый -->
+  <section class="slide s0">
+    <div class="head"><div class="brand">Тик<span>Тайм</span></div><div class="pg">01 / 06</div></div>
+    <div class="metric greet">
+      <div class="cat">Итоги года · 2026</div>
+      <div class="name">Привет, <em>Никита</em>!</div>
+      <div class="lead">Собрали для тебя итоги года</div>
+      <div class="hook">Нажми «Посмотреть» — узнаешь, сколько пицц ты съел за год,
+        в какой месяц заказывал чаще всего и какой хит заказывал чаще остальных.
+    </div>
+    </div>
+    <div class="foot">
+      <div class="tagline">Выбирай не по цене, а по вкусу</div>
+      <div class="dots">
+        <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Сделано заказов -->
+  <section class="slide s1">
+    <div class="head"><div class="brand">Тик<span>Тайм</span></div><div class="pg">02 / 06</div></div>
+    <div class="metric">
+      <div class="cat">Заказов за год</div>
+      <div class="num">148</div>
+      <div class="hint">Dаш темп заказов - среднем <b>12.3 в месяц</b> — </div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Выбирай не по цене, а по вкусу</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Начислено тикетов -->
+  <section class="slide s2">
+    <div class="head"><div class="brand">Тик<span>Тайм</span></div><div class="pg">03 / 06</div></div>
+    <div class="metric">
+      <div class="cat">Начислили вам тикетов за заказы</div>
+      <div class="num" style="font-size:64px">3 240</div>
+      <div class="hint">хватает примерно на <b>5 пицц </b> </div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Тикеты уменьшают сумму заказа</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Количество пицц -->
+  <section class="slide s3">
+    <div class="head"><div class="brand">Тик<span>Тайм</span></div><div class="pg">04 / 06</div></div>
+    <div class="metric">
+      <div class="cat">Заказано пицц</div>
+      <div class="num">95 </br> </div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Тонкое или традиционное — на ваш вкус</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot on"></div><div class="dot"></div><div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Чаще всего в месяц -->
+  <section class="slide s4">
+    <div class="head"><div class="brand">Тик<span>Тай</span>м</div><div class="pg">05 / 06</div></div>
+    <div class="metric">
+      <div class="cat">Пик активности</div>
+      <div class="num" style="font-size:56px">Октябрь</div>
+      <div class="hint"><b>19 заказов за месяц</b> — ваш рекорд года</div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Доставка 24/7, мин. сумма 649 ₽</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot on"></div><div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Чаще всего товар -->
+  <section class="slide s5">
+    <div class="head"><div class="brand">Тик<span>Тай</span>м</div><div class="pg">06 / 06</div></div>
+    <div class="metric">
+      <div class="cat">Ваш хит</div>
+      <div class="num" style="font-size:46px">пицца Пепперони <small>заказали 31</small></div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Увидимся в следующем году</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+      </div>
+    </div>
+  </section>
+
+   <!-- 6. финальный -->
+   <section class="slide s5">
+    <div class="head"><div class="brand">Тик<span>Тайм</span></div><div class="pg">06 / 06</div></div>
+    <div class="metric">
+      <div class="cat"> </div>
+      <div class="num" style="font-size:46px">С Наступающим новым годом! </br> </br> Спасибо, что вы с нами!</div>
+    </div>
+    <div class="foot">
+      <div class="pizza"><div class="dough"></div><div class="crust"></div><div class="slice"></div>
+        <div class="cheese1"></div><div class="cheese2"></div><div class="cheese3"></div></div>
+      <div class="tagline">Увидимся в следующем году</div>
+      <div class="dots">
+        <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        <div class="dot"></div><div class="dot"></div><div class="dot on"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
